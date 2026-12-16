@@ -1,0 +1,998 @@
+.homepage-content {
+  background: #ffffff;
+}
+
+.hero-slider {
+  position: relative;
+  height: clamp(520px, 42vw, 650px);
+  overflow: hidden;
+  background: #17241b;
+  color: #ffffff;
+}
+
+.hero-slide {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: flex-start;
+  background-position: center;
+  background-size: cover;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--slide-duration, 1200ms) cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+.hero-slide.is-active {
+  z-index: 1;
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.hero-shade {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(90deg, rgba(7, 14, 11, 0.78) 0%, rgba(7, 14, 11, 0.45) 52%, rgba(7, 14, 11, 0.17) 100%),
+    linear-gradient(0deg, rgba(5, 12, 8, 0.32), transparent 58%);
+}
+
+.hero-copy {
+  position: relative;
+  z-index: 1;
+  width: min(1200px, 100%);
+  margin: clamp(70px, 7vw, 112px) auto 0;
+  padding: 0 42px;
+  opacity: 0;
+  transform: translateY(22px);
+  transition: opacity 650ms ease, transform 800ms cubic-bezier(0.2, 0.75, 0.25, 1);
+}
+
+.hero-slide.is-active .hero-copy {
+  opacity: 1;
+  transform: translateY(0);
+  transition-delay: 180ms;
+}
+
+.hero-kicker {
+  margin: 0 0 16px;
+  color: #f0c4bd;
+  font-size: 0.78rem;
+  font-weight: 750;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+}
+
+.hero-copy h1 {
+  max-width: 780px;
+  margin: 0 0 22px;
+  color: #ffffff;
+  font-size: clamp(2.8rem, 5.2vw, 4.7rem);
+  font-weight: 750;
+  letter-spacing: -0.045em;
+  line-height: 1.08;
+  text-wrap: balance;
+}
+
+.hero-description {
+  max-width: 660px;
+  margin: 0;
+  color: rgba(255, 255, 255, 0.9);
+  font-size: clamp(1.02rem, 1.4vw, 1.2rem);
+  line-height: 1.7;
+}
+
+.hero-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px;
+  margin-top: 38px;
+}
+
+.button {
+  display: inline-flex;
+  min-height: 54px;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  padding: 0 28px;
+  border: 1px solid transparent;
+  border-radius: 3px;
+  color: #ffffff;
+  font-size: 0.82rem;
+  font-weight: 800;
+  text-align: center;
+  text-decoration: none;
+  text-transform: uppercase;
+  transition: background-color 180ms ease, border-color 180ms ease, color 180ms ease, transform 180ms ease;
+}
+
+.button:hover {
+  transform: translateY(-2px);
+}
+
+.button-primary {
+  border-color: #b82027;
+  background: #b82027;
+}
+
+.button-primary:hover {
+  border-color: #95191f;
+  background: #95191f;
+}
+
+.button-outline {
+  border-color: rgba(255, 255, 255, 0.48);
+  background: #f7eeee;
+}
+
+.button-outline:hover {
+  border-color: #ffffff;
+  background: rgba(255, 255, 255, 0.18);
+}
+
+.hero-buttons .button {
+  min-height: 62px;
+  padding: 0 30px;
+  font-size: 0.84rem;
+}
+
+.hero-buttons .button-primary {
+  min-width: 204px;
+}
+
+.hero-buttons .button-outline {
+  min-width: 194px;
+  border-color: rgba(255, 255, 255, 0.42);
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.hero-buttons .button-outline:hover {
+  border-color: rgba(255, 255, 255, 0.72);
+  background: rgba(255, 255, 255, 0.2);
+}
+
+.opportunities-section {
+  position: relative;
+  z-index: 3;
+  margin-top: -78px;
+  padding: 0 28px 90px;
+}
+
+.opportunities-grid {
+  display: grid;
+  width: min(1170px, 100%);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 28px;
+  margin: 0 auto;
+}
+
+.opportunity-card {
+  display: flex;
+  min-height: 182px;
+  align-items: flex-start;
+  gap: 24px;
+  padding: 30px 28px;
+  border-radius: 5px;
+  background: #ffffff;
+  box-shadow: 0 12px 40px rgba(27, 38, 29, 0.12);
+  transition: transform 220ms ease, box-shadow 220ms ease;
+}
+
+.opportunity-card:hover {
+  box-shadow: 0 18px 46px rgba(27, 38, 29, 0.17);
+  transform: translateY(-5px);
+}
+
+.opportunity-icon-wrap {
+  display: grid;
+  width: 76px;
+  height: 76px;
+  flex: 0 0 76px;
+  place-items: center;
+  border-radius: 50%;
+  background: #f7eeee;
+  color: #c32d31;
+}
+
+.opportunity-icon {
+  width: 36px;
+  height: 36px;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.25;
+}
+
+.opportunity-card h2 {
+  margin: 7px 0 8px;
+  color: #24252b;
+  font-size: 1.1rem;
+  font-weight: 750;
+}
+
+.opportunity-card p {
+  margin: 0;
+  color: #76777b;
+  font-size: 0.96rem;
+  line-height: 1.75;
+}
+
+.page-section {
+  padding: 88px max(28px, calc((100vw - 1170px) / 2));
+}
+
+.about-section {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: clamp(48px, 8vw, 112px);
+  padding-top: 30px;
+  padding-bottom: 120px;
+}
+
+.about-image-wrap {
+  position: relative;
+  min-height: 390px;
+}
+
+.about-image-wrap::before {
+  position: absolute;
+  top: 20px;
+  left: -20px;
+  width: 58%;
+  height: 58%;
+  border: 7px solid #e8eee8;
+  content: '';
+}
+
+.about-image-wrap img {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 420px;
+  object-fit: cover;
+}
+
+.section-heading {
+  margin-bottom: 20px;
+}
+
+.section-eyebrow {
+  margin: 0 0 13px;
+  color: #b82027;
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.section-heading h2 {
+  max-width: 650px;
+  margin: 0;
+  color: #24252b;
+  font-size: clamp(2rem, 3.3vw, 3.1rem);
+  font-weight: 750;
+  letter-spacing: -0.04em;
+  line-height: 1.15;
+  text-transform: capitalize;
+}
+
+.about-copy > p,
+.sectors-intro > p,
+.partners-heading > p,
+.benefits-heading > p {
+  margin: 0;
+  color: #70747a;
+  font-size: 1rem;
+  line-height: 1.85;
+}
+
+.about-learn-more {
+  margin-top: 27px;
+}
+
+.sectors-section {
+  padding: 88px 0;
+  background: #f5f6f4;
+}
+
+.sectors-intro {
+  width: min(1170px, calc(100% - 56px));
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 50px;
+  margin: 0 auto 40px;
+}
+
+.sectors-intro .section-heading {
+  margin-bottom: 0;
+}
+
+.sectors-intro > p {
+  max-width: 400px;
+}
+
+.sectors-grid {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0;
+  overflow: hidden;
+  background: #24352b;
+}
+
+.sectors-background {
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  pointer-events: none;
+  transform: scale(1.04);
+  transition: opacity 550ms ease, transform 900ms cubic-bezier(0.2, 0.7, 0.25, 1);
+}
+
+.sectors-background.is-active {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.sector-card {
+  position: relative;
+  z-index: 1;
+  height: clamp(420px, 68vh, 680px);
+  overflow: hidden;
+  background: transparent;
+  color: #ffffff;
+}
+
+.sector-card + .sector-card {
+  border-left: 1px solid rgba(255, 255, 255, 0.42);
+}
+
+.sector-card-trigger {
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+.sector-card-trigger:focus-visible {
+  outline: 3px solid #ffffff;
+  outline-offset: -7px;
+}
+
+.sector-card-mobile-image {
+  display: none;
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  background-position: center;
+  background-size: cover;
+}
+
+.sector-card-shade {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  background: linear-gradient(0deg, rgba(8, 19, 12, 0.82), rgba(8, 19, 12, 0.04) 76%);
+  opacity: 1;
+  transition: background 450ms ease, opacity 450ms ease;
+}
+
+.sector-card.is-active .sector-card-shade {
+  background: linear-gradient(0deg, rgba(38, 40, 50, 0.84), rgba(38, 40, 50, 0.84) 76%);
+}
+
+.sector-card-content {
+  position: absolute;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  right: 24px;
+  bottom: 25px;
+  left: 24px;
+  pointer-events: none;
+}
+
+.sector-card-content > span {
+  color: rgba(255, 255, 255, 0.82);
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+}
+
+.sector-card h3 {
+  margin: 10px 0 9px;
+  color: #ffffff;
+  font-size: clamp(1.35rem, 1.8vw, 2rem);
+  font-weight: 750;
+  line-height: 1.2;
+}
+
+.sector-card p {
+  max-height: 0;
+  overflow: hidden;
+  margin: 0;
+  color: rgba(255, 255, 255, 0.82);
+  font-size: 0.87rem;
+  line-height: 1.6;
+  opacity: 0;
+  transform: translateY(20px);
+  transition: max-height 450ms ease, margin 450ms ease, opacity 300ms ease, transform 450ms ease;
+}
+
+.sector-card.is-active p {
+  max-height: 130px;
+  margin-bottom: 12px;
+  color: rgba(255, 255, 255, 0.94);
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.sector-card a {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  margin-top: 14px;
+  color: #ffffff;
+  font-size: 0.78rem;
+  font-weight: 800;
+  text-decoration: none;
+  text-transform: uppercase;
+  pointer-events: auto;
+}
+
+.sector-card.is-active .sector-card-content > span,
+.sector-card.is-active .sector-card h3,
+.sector-card.is-active .sector-card a {
+  color: #ffffff;
+}
+
+.market-section {
+  display: grid;
+  grid-template-columns: 0.75fr 1.25fr;
+  align-items: start;
+  gap: clamp(45px, 8vw, 110px);
+  background: #ffffff;
+  color: #24252b;
+}
+
+.market-intro > p {
+  max-width: 385px;
+  color: #70747a;
+  font-size: 0.98rem;
+  line-height: 1.8;
+}
+
+.market-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 28px;
+}
+
+.market-card {
+  display: grid;
+  grid-template-columns: 52px minmax(0, 1fr);
+  align-items: start;
+  gap: 0 16px;
+  min-height: 165px;
+  padding: 20px 0;
+  border-top: 1px solid #e5e9e6;
+}
+
+.market-icon-wrap {
+  display: grid;
+  width: 52px;
+  height: 52px;
+  place-items: center;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.market-icon-wrap img {
+  display: block;
+  width: 32px;
+  height: 32px;
+  object-fit: contain;
+}
+
+.market-card h3 {
+  margin: 11px 0 7px;
+  color: #292a2f;
+  font-size: 0.94rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.market-copy {
+  min-width: 0;
+}
+
+.market-card p {
+  margin: 0;
+  color: #72777c;
+  font-size: 0.87rem;
+  line-height: 1.65;
+}
+
+.benefits-section {
+  padding: 72px max(28px, calc((100vw - 1600px) / 2));
+  background: #22252d
+    url('https://i0.wp.com/opgan.org.ng/wp-content/uploads/2022/01/bg1-home1-opgan-copy.jpg?fit=1920%2C686&ssl=1')
+    center / cover no-repeat;
+}
+
+.benefits-content {
+  display: grid;
+  max-width: 1600px;
+  grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+  align-items: center;
+  gap: clamp(48px, 5.5vw, 100px);
+  margin: 0 auto;
+}
+
+.benefits-heading {
+  margin-bottom: 36px;
+}
+
+.benefits-heading .section-eyebrow {
+  display: inline-flex;
+  margin-bottom: 18px;
+  padding: 7px 13px;
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  border-radius: 999px;
+  background: rgba(15, 17, 22, 0.48);
+  color: #ffffff;
+  font-size: 0.75rem;
+  letter-spacing: 0.02em;
+}
+
+.benefits-heading .section-heading h2 {
+  color: #ffffff;
+  font-size: clamp(2.2rem, 3vw, 3.2rem);
+  text-transform: none;
+}
+
+.benefits-accordion {
+  display: grid;
+  gap: 13px;
+}
+
+.benefit-card {
+  padding: 0;
+  border: 0;
+}
+
+.benefit-toggle {
+  display: flex;
+  width: 100%;
+  min-height: 69px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 0 27px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.14);
+  color: #ffffff;
+  font: inherit;
+  font-size: 1.08rem;
+  font-weight: 700;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 180ms ease, border-color 180ms ease;
+}
+
+.benefit-toggle:hover,
+.benefit-card.is-expanded .benefit-toggle {
+  border-color: rgba(255, 255, 255, 0.3);
+  background: rgba(255, 255, 255, 0.2);
+}
+
+.benefit-arrow {
+  flex: 0 0 auto;
+  font-size: 1.5rem;
+  font-weight: 400;
+  transition: transform 180ms ease;
+}
+
+.benefit-card.is-expanded .benefit-arrow {
+  transform: rotate(90deg);
+}
+
+.benefit-description {
+  margin: 0;
+  padding: 0 27px 19px;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-top: 0;
+  border-radius: 0 0 4px 4px;
+  background: rgba(255, 255, 255, 0.2);
+  color: rgba(255, 255, 255, 0.86);
+  font-size: 0.92rem;
+  line-height: 1.7;
+}
+
+.benefit-card.is-expanded .benefit-toggle {
+  border-bottom-color: transparent;
+  border-radius: 4px 4px 0 0;
+}
+
+.benefits-image {
+  min-width: 0;
+}
+
+.benefits-image img {
+  display: block;
+  width: 100%;
+  height: clamp(500px, 39vw, 700px);
+  border-radius: 4px;
+  object-fit: cover;
+  object-position: center;
+}
+
+.partners-section {
+  padding-top: 80px;
+  padding-bottom: 90px;
+  background: #f5f6f4;
+}
+
+.partners-heading {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 48px;
+  margin-bottom: 40px;
+}
+
+.partners-heading .section-heading {
+  margin: 0;
+}
+
+.partners-heading > p {
+  max-width: 410px;
+}
+
+.partners-viewport {
+  overflow: hidden;
+}
+
+.partners-track {
+  display: flex;
+  width: 100%;
+  gap: 18px;
+  transition: transform 250ms ease;
+  will-change: transform;
+}
+
+.partners-slide {
+  display: grid;
+  flex: 0 0 calc((100% - 72px) / 5);
+  min-height: 112px;
+  place-items: center;
+  padding: 18px;
+  border: 1px solid #eaede9;
+  background: #ffffff;
+  transition: border-color 180ms ease, transform 180ms ease;
+}
+
+.partners-slide:hover {
+  border-color: #bdcfc2;
+  transform: translateY(-3px);
+}
+
+.partners-slide img {
+  display: block;
+  width: 100%;
+  max-width: 175px;
+  max-height: 66px;
+  object-fit: contain;
+}
+
+.partners-dots {
+  display: flex;
+  justify-content: center;
+  gap: 9px;
+  margin-top: 22px;
+}
+
+.partners-dot {
+  width: 9px;
+  height: 9px;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: #c8ccc7;
+  cursor: pointer;
+  transition: width 180ms ease, background-color 180ms ease;
+}
+
+.partners-dot[aria-pressed='true'] {
+  width: 24px;
+  background: #b82027;
+}
+
+.partners-dot:focus-visible {
+  outline: 2px solid #24252b;
+  outline-offset: 3px;
+}
+
+.membership-cta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 40px;
+  padding: 64px max(28px, calc((100vw - 1170px) / 2));
+  background: #15291d;
+  color: #ffffff;
+}
+
+.membership-cta .section-eyebrow {
+  color: #e49a92;
+}
+
+.membership-cta h2 {
+  max-width: 700px;
+  margin: 0;
+  color: #ffffff;
+  font-size: clamp(1.8rem, 3vw, 2.7rem);
+  letter-spacing: -0.035em;
+  line-height: 1.2;
+}
+
+.membership-cta .button {
+  flex: 0 0 auto;
+}
+
+@media (max-width: 1000px) {
+  .hero-slider {
+    height: 590px;
+  }
+
+  .opportunities-grid {
+    gap: 16px;
+  }
+
+  .opportunity-card {
+    gap: 16px;
+    padding: 25px 20px;
+  }
+
+  .opportunity-icon-wrap {
+    width: 62px;
+    height: 62px;
+    flex-basis: 62px;
+  }
+
+  .sectors-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .partners-track {
+    gap: 18px;
+  }
+
+  .partners-slide {
+    flex-basis: calc((100% - 36px) / 3);
+  }
+
+  .market-section {
+    grid-template-columns: 1fr;
+    gap: 42px;
+  }
+
+  .benefits-content {
+    grid-template-columns: 1fr;
+    gap: 42px;
+  }
+
+  .benefits-image img {
+    height: min(60vw, 560px);
+    min-height: 360px;
+  }
+}
+
+@media (max-width: 700px) {
+  .hero-slider {
+    height: 590px;
+  }
+
+  .hero-copy {
+    margin-top: 75px;
+    padding: 0 28px 0 54px;
+  }
+
+  .hero-copy h1 {
+    font-size: clamp(2.4rem, 11vw, 3.5rem);
+  }
+
+  .hero-description {
+    font-size: 0.98rem;
+  }
+
+  .hero-buttons {
+    gap: 11px;
+    margin-top: 28px;
+  }
+
+  .button {
+    min-height: 49px;
+    padding: 0 18px;
+    font-size: 0.72rem;
+  }
+
+  .hero-buttons .button {
+    min-width: 0;
+    min-height: 49px;
+    padding: 0 18px;
+    font-size: 0.72rem;
+  }
+
+  .opportunities-section {
+    margin-top: -34px;
+    padding: 0 18px 64px;
+  }
+
+  .opportunities-grid {
+    grid-template-columns: 1fr;
+    gap: 13px;
+  }
+
+  .opportunity-card {
+    min-height: 130px;
+    align-items: center;
+    padding: 22px;
+  }
+
+  .opportunity-card h2 {
+    margin-top: 0;
+    font-size: 1.02rem;
+  }
+
+  .opportunity-card p {
+    font-size: 0.9rem;
+  }
+
+  .page-section {
+    padding: 66px 22px;
+  }
+
+  .benefits-section {
+    padding: 58px 22px;
+  }
+
+  .benefits-content {
+    gap: 34px;
+  }
+
+  .benefits-heading {
+    margin-bottom: 27px;
+  }
+
+  .benefit-toggle {
+    min-height: 60px;
+    padding: 0 18px;
+    font-size: 0.95rem;
+  }
+
+  .benefit-description {
+    padding: 0 18px 16px;
+    font-size: 0.87rem;
+  }
+
+  .benefits-image img {
+    min-height: 280px;
+    height: 75vw;
+    max-height: 460px;
+  }
+
+  .about-section {
+    grid-template-columns: 1fr;
+    gap: 42px;
+    padding-top: 0;
+  }
+
+  .about-image-wrap {
+    min-height: 290px;
+    margin-right: 12px;
+  }
+
+  .about-image-wrap img {
+    height: 300px;
+  }
+
+  .section-heading h2 {
+    font-size: clamp(1.9rem, 9vw, 2.65rem);
+  }
+
+  .sectors-intro,
+  .partners-heading {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 18px;
+    margin-bottom: 30px;
+  }
+
+  .sectors-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .sectors-section {
+    padding: 66px 0;
+  }
+
+  .sectors-intro {
+    width: calc(100% - 44px);
+  }
+
+  .sector-card {
+    height: 330px;
+  }
+
+  .sectors-background {
+    display: none;
+  }
+
+  .sector-card-mobile-image {
+    display: block;
+  }
+
+  .sector-card + .sector-card {
+    border-top: 1px solid rgba(255, 255, 255, 0.42);
+    border-left: 0;
+  }
+
+  .market-grid,
+  .benefits-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .market-card {
+    min-height: 0;
+  }
+
+  .partners-track {
+    gap: 12px;
+  }
+
+  .partners-slide {
+    flex-basis: calc((100% - 12px) / 2);
+    min-height: 95px;
+    padding: 14px;
+  }
+
+  .membership-cta {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 26px;
+    padding: 52px 22px;
+  }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-slide,
+  .hero-copy,
+  .opportunity-card,
+  .sectors-background,
+  .sector-card-mobile-image,
+  .sector-card-shade,
+  .sector-card p,
+  .button,
+  .partners-track,
+  .partners-slide,
+  .partners-dot {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
