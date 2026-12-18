@@ -47,9 +47,11 @@ function PalmOilArticlePage() {
           <div className="palm-article-hero-shade" />
           <div className="palm-article-shell palm-article-hero-content">
             <nav className="palm-article-breadcrumb" aria-label="Breadcrumb">
-              <a href="/">Home</a>
+              <a href={`${import.meta.env.BASE_URL}`}>Home</a>
               <span aria-hidden="true">/</span>
-              <a href="/press-releases/">News &amp; updates</a>
+              <a href={`${import.meta.env.BASE_URL}press-releases`}>
+                News &amp; updates
+              </a>
               <span aria-hidden="true">/</span>
               <span aria-current="page">Palm oil growth</span>
             </nav>
@@ -87,7 +89,10 @@ function PalmOilArticlePage() {
                 Environmental protection and smallholder support
               </a>
             </nav>
-            <a className="palm-article-back-link" href="/press-releases/">
+            <a
+              className="palm-article-back-link"
+              href={`${import.meta.env.BASE_URL}press-releases`}
+            >
               <span aria-hidden="true">←</span> All newsroom updates
             </a>
           </aside>

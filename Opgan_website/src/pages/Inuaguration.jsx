@@ -103,9 +103,11 @@ function InuagurationPage() {
           <div className="inauguration-hero-shade" />
           <div className="inauguration-shell inauguration-hero-content">
             <nav className="inauguration-breadcrumb" aria-label="Breadcrumb">
-              <a href="/">Home</a>
+              <a href={`${import.meta.env.BASE_URL}`}>Home</a>
               <span aria-hidden="true">/</span>
-              <a href="/press-releases/">Newsroom</a>
+              <a href={`${import.meta.env.BASE_URL}press-releases`}>
+                Newsroom
+              </a>
               <span aria-hidden="true">/</span>
               <span aria-current="page">NaPOTS inauguration</span>
             </nav>
@@ -137,7 +139,10 @@ function InuagurationPage() {
                 </a>
               ))}
             </nav>
-            <a className="inauguration-back-link" href="/press-releases/">
+            <a
+              className="inauguration-back-link"
+              href={`${import.meta.env.BASE_URL}press-releases`}
+            >
               <span aria-hidden="true">←</span> All newsroom updates
             </a>
           </aside>

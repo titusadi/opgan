@@ -129,7 +129,7 @@ function MembershipRegistrationPage() {
         >
           <div className="membership-shell membership-hero-content">
             <nav className="membership-breadcrumb" aria-label="Breadcrumb">
-              <a href="/">Home</a>
+              <a href={`${import.meta.env.BASE_URL}`}>Home</a>
               <span aria-hidden="true">/</span>
               <span aria-current="page">Membership registration</span>
             </nav>

@@ -72,7 +72,7 @@ function TeamPage() {
               Meet the National Executive Council behind OPGAN.
             </p>
             <nav aria-label="Breadcrumb" className="team-breadcrumb">
-              <a href="/">Home</a>
+              <a href={`${import.meta.env.BASE_URL}`}>Home</a>
               <span aria-hidden="true">/</span>
               <span aria-current="page">Our Team</span>
             </nav>

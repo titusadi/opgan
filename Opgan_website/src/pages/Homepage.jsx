@@ -518,7 +518,7 @@ function Homepage() {
             </p>
             <a
               className="button button-primary about-learn-more"
-              href="/about-us/"
+              href={`${import.meta.env.BASE_URL}about-us`}
             >
               Learn more <span aria-hidden="true">→</span>
             </a>
@@ -568,7 +568,7 @@ function Homepage() {
                   <span>{sector.number}</span>
                   <h3>{sector.title}</h3>
                   <p>{sector.description}</p>
-                  <a href="/about-us/">
+                  <a href={`${import.meta.env.BASE_URL}about-us`}>
                     Read more <span aria-hidden="true">→</span>
                   </a>
                 </div>
@@ -676,7 +676,7 @@ function Homepage() {
           </div>
           <a
             className="button button-primary"
-            href="/membership-registration/"
+            href={`${import.meta.env.BASE_URL}membership-registration`}
           >
             New members registration <span aria-hidden="true">→</span>
           </a>

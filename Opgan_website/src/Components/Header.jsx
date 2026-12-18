@@ -5,8 +5,8 @@ const menuGroups = [
   {
     label: 'About OPGAN',
     links: [
-      { label: 'About us', href: '/about-us/' },
-      { label: 'Our team', href: '/our-team/' },
+      { label: 'About us', href: `${import.meta.env.BASE_URL}about-us` },
+      { label: 'Our team', href: `${import.meta.env.BASE_URL}our-team` },
     ],
   },
   {
@@ -24,7 +24,7 @@ const menuGroups = [
 ]
 
 const utilityLinks = [
-  { label: 'Press Releases', href: '/press-releases/' },
+  { label: 'Press Releases', href: `${import.meta.env.BASE_URL}press-releases` },
   { label: 'Articles', href: 'https://opgan.org.ng/#articles' },
 ]
 
@@ -153,7 +153,7 @@ function Header({ logo }) {
       <div className="header-top">
         <a
           className="brand"
-          href="/"
+          href={`${import.meta.env.BASE_URL}`}
           aria-label="OPGAN home"
           onClick={closeMenu}
         >
@@ -175,7 +175,7 @@ function Header({ logo }) {
           ))}
           <a
             className="register-button"
-            href="/membership-registration/"
+            href={`${import.meta.env.BASE_URL}membership-registration`}
           >
             Register
             <span aria-hidden="true">↗</span>
@@ -212,7 +212,11 @@ function Header({ logo }) {
           id="mobile-navigation"
           aria-label="Main navigation"
         >
-          <a className="navigation-link" href="/" onClick={closeMenu}>
+          <a
+            className="navigation-link"
+            href={`${import.meta.env.BASE_URL}`}
+            onClick={closeMenu}
+          >
             Home
           </a>
           <MenuGroups
@@ -221,7 +225,11 @@ function Header({ logo }) {
             onNavigate={closeMenu}
             location="mobile"
           />
-          <a className="navigation-link" href="#market-insight" onClick={closeMenu}>
+          <a
+            className="navigation-link"
+            href={`${import.meta.env.BASE_URL}#market-insight`}
+            onClick={closeMenu}
+          >
             Market Statistics
           </a>
           <a
@@ -249,7 +257,7 @@ function Header({ logo }) {
             ))}
             <a
               className="register-button"
-              href="/membership-registration/"
+              href={`${import.meta.env.BASE_URL}membership-registration`}
               onClick={closeMenu}
             >
               Register
@@ -262,7 +270,7 @@ function Header({ logo }) {
 
       <div className="navigation-bar">
         <nav className="desktop-navigation" aria-label="Main navigation">
-          <a className="navigation-link" href="/">
+          <a className="navigation-link" href={`${import.meta.env.BASE_URL}`}>
             Home
           </a>
           <MenuGroups
@@ -270,7 +278,10 @@ function Header({ logo }) {
             setExpandedMenu={setExpandedMenu}
             location="desktop"
           />
-          <a className="navigation-link" href="#market-insight">
+          <a
+            className="navigation-link"
+            href={`${import.meta.env.BASE_URL}#market-insight`}
+          >
             Market Statistics
           </a>
           <a

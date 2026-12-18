@@ -19,7 +19,7 @@ const releases = [
       "OPGAN joined national partners at the inauguration of the interagency committee advancing a traceability framework for Nigeria’s palm oil sector.",
     image: frameworkImage,
     imageAlt: "Participants at the inauguration of the national palm oil framework",
-    href: "/2025/07/22/inauguration-of-the-interagency-committee-on-the-national-palm-oil-traceability-system-napots/",
+    href: `${import.meta.env.BASE_URL}2025/07/22/inauguration-of-the-interagency-committee-on-the-national-palm-oil-traceability-system-napots`,
   },
   {
     category: "News",
@@ -30,7 +30,7 @@ const releases = [
       "A look at how investment conditions and incentives affect Nigeria’s palm oil potential, and why stronger support matters to the sector.",
     image: growerImage,
     imageAlt: "Oil palm grower carrying a harvested fresh fruit bunch",
-    href: "/2022/02/21/low-incentives-impede-palm-oil-growth/",
+    href: `${import.meta.env.BASE_URL}2022/02/21/low-incentives-impede-palm-oil-growth`,
   },
 ];
 
@@ -62,7 +62,7 @@ function PressReleasePage() {
               oil palm community.
             </p>
             <nav className="press-release-breadcrumb" aria-label="Breadcrumb">
-              <a href="/">Home</a>
+              <a href={`${import.meta.env.BASE_URL}`}>Home</a>
               <span aria-hidden="true">/</span>
               <span aria-current="page">Press Releases</span>
             </nav>
@@ -148,7 +148,10 @@ function PressReleasePage() {
                 palm industry.
               </p>
             </div>
-            <a href="/about-us/" className="press-release-growers-link">
+            <a
+              href={`${import.meta.env.BASE_URL}about-us`}
+              className="press-release-growers-link"
+            >
               Learn about OPGAN <span aria-hidden="true">→</span>
             </a>
           </div>

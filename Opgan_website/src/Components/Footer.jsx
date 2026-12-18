@@ -12,7 +12,7 @@ const aboutLinks = [
 
 const resourceLinks = [
   { label: 'Careers', href: 'https://opgan.org.ng/#' },
-  { label: 'Newsroom', href: 'https://opgan.org.ng/#' },
+  { label: 'Newsroom', href: `${import.meta.env.BASE_URL}press-releases` },
   { label: 'Case Studies', href: 'https://opgan.org.ng/#' },
   { label: 'Disclosures', href: 'https://opgan.org.ng/#' },
   { label: 'Webmail', href: 'https://opgan.org.ng:2096/' },
@@ -75,7 +75,7 @@ function Footer() {
       >
         <div className="footer-content">
           <section aria-label="About OPGAN" className="footer-brand">
-            <a className="footer-logo" href="#home">
+            <a className="footer-logo" href={`${import.meta.env.BASE_URL}`}>
               <img src={logo} alt="OPGAN - Oil Palm Growers' Association of Nigeria" />
             </a>
             <p>

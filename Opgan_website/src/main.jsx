@@ -9,10 +9,13 @@ import PalmOilArticlePage from './pages/PalmOilArticle.jsx'
 import InuagurationPage from './pages/Inuaguration.jsx'
 import MembershipRegistrationPage from './pages/MembershipRegistration.jsx'
 
-const base = import.meta.env.BASE_URL.replace(/\/$/, "");
-
-const currentPath =
-  window.location.pathname.replace(base, "").replace(/\/+$/, "") || "/";
+const basePath = import.meta.env.BASE_URL.replace(/\/+$/, "");
+const pathname = window.location.pathname;
+const pathWithoutBase =
+  basePath && (pathname === basePath || pathname.startsWith(`${basePath}/`))
+    ? pathname.slice(basePath.length)
+    : pathname;
+const currentPath = pathWithoutBase.replace(/\/+$/, "") || "/";
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>

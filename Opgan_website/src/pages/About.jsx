@@ -100,7 +100,7 @@ function AboutPage() {
               competitive future for Nigeria’s oil palm industry.
             </p>
             <nav aria-label="Breadcrumb" className="about-breadcrumb">
-              <a href="/">Home</a>
+              <a href={`${import.meta.env.BASE_URL}`}>Home</a>
               <span aria-hidden="true">/</span>
               <span aria-current="page">About us</span>
             </nav>
@@ -178,7 +178,10 @@ function AboutPage() {
                 OPGAN draws on local knowledge while building relationships and
                 sharing learning with partners across the industry.
               </p>
-              <a className="about-page-button" href="/our-team/">
+              <a
+                className="about-page-button"
+                href={`${import.meta.env.BASE_URL}our-team`}
+              >
                 Meet our team <span aria-hidden="true">→</span>
               </a>
             </div>
