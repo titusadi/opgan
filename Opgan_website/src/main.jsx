@@ -9,7 +9,10 @@ import PalmOilArticlePage from './pages/PalmOilArticle.jsx'
 import InuagurationPage from './pages/Inuaguration.jsx'
 import MembershipRegistrationPage from './pages/MembershipRegistration.jsx'
 
-const currentPath = window.location.pathname.replace(/\/+$/, '')
+const base = import.meta.env.BASE_URL.replace(/\/$/, "");
+
+const currentPath =
+  window.location.pathname.replace(base, "").replace(/\/+$/, "") || "/";
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>

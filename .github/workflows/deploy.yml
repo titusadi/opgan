@@ -39,6 +39,9 @@ jobs:
         working-directory: ./Opgan_website
         run: npm run build
 
+      - name: Configure GitHub Pages SPA fallback
+        run: cp Opgan_website/dist/index.html Opgan_website/dist/404.html
+
       - name: Upload production files
         uses: actions/upload-pages-artifact@v3
         with:
