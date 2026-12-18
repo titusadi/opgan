@@ -1,0 +1,723 @@
+.inauguration-page {
+  color: #242a25;
+  background: #ffffff;
+}
+
+.inauguration-shell {
+  width: min(1180px, calc(100% - 56px));
+  margin: 0 auto;
+}
+
+.inauguration-hero {
+  position: relative;
+  display: flex;
+  min-height: clamp(500px, 53vw, 680px);
+  align-items: flex-end;
+  overflow: hidden;
+  background: #12251a;
+  color: #ffffff;
+}
+
+.inauguration-hero-image,
+.inauguration-hero-shade {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.inauguration-hero-image {
+  object-fit: cover;
+  object-position: center 43%;
+}
+
+.inauguration-hero-shade {
+  background:
+    linear-gradient(90deg, rgba(7, 20, 12, 0.56), rgba(7, 20, 12, 0.12) 82%),
+    linear-gradient(0deg, rgba(7, 20, 12, 0.74), rgba(7, 20, 12, 0.03) 78%);
+}
+
+.inauguration-hero-content {
+  position: relative;
+  z-index: 1;
+  padding: 34px 0 52px;
+}
+
+.inauguration-breadcrumb {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 34px;
+  color: rgba(255, 255, 255, 0.75);
+  font-size: 0.86rem;
+  font-weight: 600;
+}
+
+.inauguration-breadcrumb a {
+  color: #ffffff;
+  text-decoration: none;
+}
+
+.inauguration-breadcrumb a:hover {
+  text-decoration: underline;
+}
+
+.inauguration-kicker,
+.inauguration-section-kicker {
+  margin: 0 0 15px;
+  color: #ffd26b;
+  font-size: 0.76rem;
+  font-weight: 800;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+}
+
+.inauguration-hero h1 {
+  max-width: 900px;
+  margin: 0;
+  color: #ffffff;
+  font-size: clamp(2.2rem, 3.8vw, 3.8rem);
+  font-weight: 740;
+  letter-spacing: -0.045em;
+  line-height: 1.1;
+  text-wrap: balance;
+}
+
+.inauguration-deck {
+  max-width: 640px;
+  margin: 15px 0 18px;
+  color: rgba(255, 255, 255, 0.9);
+  font-size: clamp(1rem, 1.4vw, 1.12rem);
+  line-height: 1.65;
+}
+
+.inauguration-byline {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  color: rgba(255, 255, 255, 0.78);
+  font-size: 0.86rem;
+  font-weight: 600;
+}
+
+.inauguration-layout {
+  display: grid;
+  grid-template-columns: 220px minmax(0, 760px);
+  justify-content: space-between;
+  gap: clamp(40px, 6vw, 92px);
+  padding-top: 76px;
+  padding-bottom: 100px;
+}
+
+.inauguration-sidebar {
+  position: sticky;
+  top: 36px;
+  align-self: start;
+}
+
+.inauguration-sidebar nav {
+  display: grid;
+  gap: 13px;
+  padding-left: 17px;
+  border-left: 2px solid #e8eee9;
+}
+
+.inauguration-sidebar nav p {
+  margin: 0 0 3px;
+  color: #27382c;
+  font-size: 0.8rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.inauguration-sidebar nav a {
+  color: #647068;
+  font-size: 0.95rem;
+  line-height: 1.5;
+  text-decoration: none;
+}
+
+.inauguration-sidebar nav a:hover,
+.inauguration-back-link:hover {
+  color: #087c40;
+}
+
+.inauguration-back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin: 27px 0 0 17px;
+  color: #087c40;
+  font-size: 0.92rem;
+  font-weight: 750;
+  text-decoration: none;
+}
+
+.inauguration-article {
+  min-width: 0;
+  color: #4a554d;
+  font-size: 1.02rem;
+  line-height: 1.85;
+}
+
+.inauguration-article p:not(.inauguration-article-label):not(.inauguration-section-kicker),
+.inauguration-article li,
+.inauguration-article blockquote {
+  text-align: justify;
+  text-justify: inter-word;
+}
+
+.inauguration-article > p,
+.inauguration-article section > p {
+  margin: 0 0 22px;
+}
+
+.inauguration-article .inauguration-article-label {
+  margin-bottom: 12px;
+  color: #087c40;
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.inauguration-article .inauguration-lead {
+  margin-bottom: 22px;
+  color: #29362d;
+  font-size: clamp(1.16rem, 1.8vw, 1.34rem);
+  font-weight: 550;
+  line-height: 1.7;
+}
+
+.inauguration-release-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 24px;
+  margin: 0 0 22px;
+  color: #667269;
+  font-size: 0.88rem;
+}
+
+.inauguration-release-meta strong {
+  margin-right: 7px;
+  color: #29362d;
+}
+
+.inauguration-partners {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(24px, 5vw, 64px);
+  margin: 42px 0 56px;
+  padding: 26px 30px;
+  border: 1px solid #e8ede8;
+  border-radius: 10px;
+  background: #fbfcfb;
+}
+
+.inauguration-partners > div {
+  display: grid;
+  min-width: 0;
+  justify-items: center;
+  gap: 12px;
+  text-align: center;
+}
+
+.inauguration-partners img {
+  display: block;
+  width: auto;
+  max-width: 220px;
+  height: 64px;
+  object-fit: contain;
+}
+
+.inauguration-partners > div:first-child img {
+  max-width: 190px;
+}
+
+.inauguration-partners > div > span {
+  color: #69736b;
+  font-size: 0.77rem;
+  font-weight: 650;
+  line-height: 1.4;
+}
+
+.inauguration-partners-divider {
+  width: 1px;
+  height: 76px;
+  background: #e2e8e2;
+}
+
+.inauguration-article section {
+  scroll-margin-top: 28px;
+  margin-top: 58px;
+}
+
+.inauguration-article .inauguration-section-kicker {
+  margin-bottom: 10px;
+  color: #b82027;
+  font-size: 0.72rem;
+}
+
+.inauguration-article h2 {
+  margin: 0 0 17px;
+  color: #1e2b22;
+  font-size: clamp(1.65rem, 3vw, 2.25rem);
+  font-weight: 760;
+  letter-spacing: -0.04em;
+  line-height: 1.18;
+  text-wrap: balance;
+}
+
+.inauguration-benefits {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin: 28px 0 20px;
+}
+
+.inauguration-benefits article {
+  padding: 23px 24px 25px;
+  border: 1px solid #e6ece6;
+  border-radius: 9px;
+  background: #fbfcfb;
+}
+
+.inauguration-benefit-number {
+  color: #0b8547;
+  font-size: 0.78rem;
+  font-weight: 850;
+  letter-spacing: 0.08em;
+}
+
+.inauguration-benefits h3 {
+  margin: 11px 0 8px;
+  color: #233127;
+  font-size: 1.08rem;
+  letter-spacing: -0.02em;
+  line-height: 1.35;
+}
+
+.inauguration-benefits p {
+  margin: 0;
+  color: #657067;
+  font-size: 0.92rem;
+  line-height: 1.65;
+}
+
+.inauguration-action-list {
+  display: grid;
+  gap: 13px;
+  margin: 23px 0 30px;
+  padding-left: 23px;
+}
+
+.inauguration-action-list li {
+  padding-left: 5px;
+}
+
+.inauguration-action-list li::marker {
+  color: #0b8547;
+}
+
+.inauguration-action-list strong {
+  color: #29362d;
+}
+
+.inauguration-article blockquote {
+  margin: 32px 0 0;
+  padding: 25px 28px;
+  border-left: 3px solid #0b8547;
+  border-radius: 0 8px 8px 0;
+  background: #f3f7f3;
+  color: #2d3d31;
+  font-size: 1.1rem;
+  font-weight: 550;
+  line-height: 1.75;
+}
+
+.inauguration-article blockquote cite {
+  display: block;
+  margin-top: 14px;
+  color: #67736a;
+  font-size: 0.86rem;
+  font-style: normal;
+  font-weight: 700;
+}
+
+.inauguration-gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+  margin-top: 25px;
+}
+
+.inauguration-gallery-grid figure {
+  min-width: 0;
+  margin: 0;
+}
+
+.inauguration-gallery-grid img {
+  display: block;
+  width: 100%;
+  height: 230px;
+  border-radius: 8px;
+  background: #eef2ed;
+  object-fit: cover;
+}
+
+.inauguration-gallery-grid figcaption {
+  margin-top: 10px;
+  color: #748077;
+  font-size: 0.83rem;
+  line-height: 1.5;
+}
+
+.inauguration-contact {
+  display: grid;
+  justify-items: start;
+  gap: 7px;
+  margin-top: 38px;
+  padding: 22px 24px;
+  border: 1px solid #e6ece6;
+  border-radius: 8px;
+  background: #fbfcfb;
+}
+
+.inauguration-contact h2 {
+  margin: 0 0 3px;
+  color: #1e2b22;
+  font-size: 1.1rem;
+  letter-spacing: -0.02em;
+}
+
+.inauguration-contact p {
+  margin: 0 0 3px;
+  color: #657067;
+  font-size: 0.9rem;
+  line-height: 1.6;
+}
+
+.inauguration-contact h3 {
+  margin: 12px 0 1px;
+  color: #29362d;
+  font-size: 0.9rem;
+  letter-spacing: 0;
+}
+
+.inauguration-contact a {
+  color: #087c40;
+  font-size: 0.9rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.inauguration-contact a:hover {
+  text-decoration: underline;
+}
+
+.inauguration-about {
+  margin-top: 38px !important;
+  padding: 22px 24px;
+  border-left: 3px solid #0b8547;
+  border-radius: 0 8px 8px 0;
+  background: #f3f7f3;
+}
+
+.inauguration-about h2 {
+  margin-bottom: 8px;
+  font-size: 1.1rem;
+  letter-spacing: 0;
+}
+
+.inauguration-about p {
+  margin: 0;
+  color: #59665c;
+  font-size: 0.93rem;
+  line-height: 1.7;
+}
+
+.inauguration-coverage {
+  margin-top: 60px !important;
+}
+
+.inauguration-coverage > p:not(.inauguration-section-kicker) {
+  margin-bottom: 24px;
+}
+
+.inauguration-coverage-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.inauguration-coverage-card {
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid #e5ebe5;
+  border-radius: 9px;
+  background: #ffffff;
+  transition: box-shadow 180ms ease, transform 180ms ease;
+}
+
+.inauguration-coverage-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 30px rgba(20, 42, 28, 0.1);
+}
+
+.inauguration-coverage-link {
+  display: flex;
+  height: 100%;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 20px;
+  color: inherit;
+  text-decoration: none;
+}
+
+.inauguration-coverage-logo {
+  display: grid;
+  width: 100%;
+  height: 76px;
+  place-items: center start;
+  margin-bottom: 14px;
+  padding: 7px 10px;
+  border-radius: 5px;
+  background: #ffffff;
+}
+
+.inauguration-coverage-logo img {
+  display: block;
+  max-width: min(100%, 220px);
+  max-height: 62px;
+  object-fit: contain;
+  object-position: left center;
+}
+
+.inauguration-coverage-card:last-child .inauguration-coverage-logo img {
+  max-width: 240px;
+  max-height: 68px;
+}
+
+.inauguration-coverage-date {
+  margin-bottom: 8px;
+  color: #7a857c;
+  font-size: 0.77rem;
+  font-weight: 650;
+}
+
+.inauguration-coverage-title {
+  color: #26342a;
+  font-size: 0.96rem;
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+.inauguration-coverage-read {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  margin-top: auto;
+  padding-top: 16px;
+  color: #087c40;
+  font-size: 0.83rem;
+  font-weight: 750;
+}
+
+.inauguration-download {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  margin-top: 58px;
+  padding: 25px 27px;
+  border: 1px solid #dfe8df;
+  border-radius: 10px;
+  background: #f5f8f5;
+}
+
+.inauguration-download > div {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: 16px;
+}
+
+.inauguration-download-icon {
+  display: grid;
+  flex: 0 0 46px;
+  width: 46px;
+  height: 46px;
+  place-items: center;
+  border-radius: 50%;
+  background: #e1efe4;
+  color: #087c40;
+  font-size: 1.4rem;
+  font-weight: 800;
+}
+
+.inauguration-download p {
+  margin: 0 0 3px;
+  color: #087c40;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.inauguration-download h2 {
+  margin: 0 0 3px;
+  font-size: 1.05rem;
+  letter-spacing: -0.02em;
+}
+
+.inauguration-download > div > div > span {
+  color: #738077;
+  font-size: 0.81rem;
+}
+
+.inauguration-download > a {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 9px;
+  padding: 12px 16px;
+  border-radius: 5px;
+  background: #087c40;
+  color: #ffffff;
+  font-size: 0.88rem;
+  font-weight: 750;
+  text-decoration: none;
+  transition: background-color 160ms ease, transform 160ms ease;
+}
+
+.inauguration-download > a:hover {
+  transform: translateY(-2px);
+  background: #066333;
+}
+
+.inauguration-article .inauguration-author {
+  margin: 32px 0 0;
+  color: #758078;
+  font-size: 0.88rem;
+  font-style: italic;
+}
+
+.inauguration-page a:focus-visible {
+  outline: 3px solid #b82027;
+  outline-offset: 4px;
+}
+
+@media (max-width: 850px) {
+  .inauguration-shell {
+    width: min(100% - 40px, 700px);
+  }
+
+  .inauguration-hero {
+    min-height: 610px;
+  }
+
+  .inauguration-layout {
+    grid-template-columns: 1fr;
+    gap: 38px;
+    padding-top: 52px;
+    padding-bottom: 76px;
+  }
+
+  .inauguration-sidebar {
+    position: static;
+  }
+
+  .inauguration-sidebar nav {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px 18px;
+  }
+
+  .inauguration-sidebar nav p {
+    grid-column: 1 / -1;
+  }
+
+  .inauguration-back-link {
+    margin-top: 18px;
+  }
+}
+
+@media (max-width: 560px) {
+  .inauguration-shell {
+    width: calc(100% - 36px);
+  }
+
+  .inauguration-hero {
+    min-height: 640px;
+  }
+
+  .inauguration-hero-content {
+    padding-bottom: 42px;
+  }
+
+  .inauguration-breadcrumb {
+    margin-bottom: 35px;
+  }
+
+  .inauguration-hero h1 {
+    font-size: clamp(2rem, 7.5vw, 2.8rem);
+  }
+
+  .inauguration-sidebar nav,
+  .inauguration-benefits,
+  .inauguration-gallery-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .inauguration-article {
+    font-size: 0.98rem;
+  }
+
+  .inauguration-partners {
+    flex-direction: column;
+    gap: 20px;
+    margin: 32px 0 44px;
+    padding: 24px 18px;
+  }
+
+  .inauguration-partners-divider {
+    width: 72px;
+    height: 1px;
+  }
+
+  .inauguration-benefits article {
+    padding: 20px;
+  }
+
+  .inauguration-gallery-grid img {
+    height: 220px;
+  }
+
+  .inauguration-coverage-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .inauguration-download {
+    align-items: flex-start;
+    flex-direction: column;
+    padding: 21px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .inauguration-page *,
+  .inauguration-page *::before,
+  .inauguration-page *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@media (max-width: 700px) {
+  .inauguration-gallery-grid {
+    grid-template-columns: 1fr;
+  }
+}

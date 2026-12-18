@@ -24,7 +24,7 @@ const menuGroups = [
 ]
 
 const utilityLinks = [
-  { label: 'Press Releases', href: 'https://opgan.org.ng/#press-releases' },
+  { label: 'Press Releases', href: '/press-releases/' },
   { label: 'Articles', href: 'https://opgan.org.ng/#articles' },
 ]
 
@@ -166,15 +166,16 @@ function Header({ logo }) {
               className="utility-link"
               href={link.href}
               key={link.label}
-              target="_blank"
-              rel="noreferrer"
+              {...(link.href.startsWith('http')
+                ? { target: '_blank', rel: 'noreferrer' }
+                : {})}
             >
               {link.label}
             </a>
           ))}
           <a
             className="register-button"
-            href="mailto:info@opgan.org.ng?subject=OPGAN%20Membership%20Registration"
+            href="/membership-registration/"
           >
             Register
             <span aria-hidden="true">↗</span>
@@ -238,16 +239,17 @@ function Header({ logo }) {
                 className="navigation-link"
                 href={link.href}
                 key={link.label}
-                target="_blank"
-                rel="noreferrer"
                 onClick={closeMenu}
+                {...(link.href.startsWith('http')
+                  ? { target: '_blank', rel: 'noreferrer' }
+                  : {})}
               >
                 {link.label}
               </a>
             ))}
             <a
               className="register-button"
-              href="mailto:info@opgan.org.ng?subject=OPGAN%20Membership%20Registration"
+              href="/membership-registration/"
               onClick={closeMenu}
             >
               Register

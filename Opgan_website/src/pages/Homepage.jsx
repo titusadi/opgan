@@ -676,7 +676,7 @@ function Homepage() {
           </div>
           <a
             className="button button-primary"
-            href="mailto:info@opgan.org.ng?subject=OPGAN%20Membership%20Registration"
+            href="/membership-registration/"
           >
             New members registration <span aria-hidden="true">→</span>
           </a>
